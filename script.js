@@ -709,8 +709,15 @@
     confirmTitle.textContent = 'Request received';
     confirmMsgEn.textContent =
       state.theme === 'conv'
-        ? 'Thank you for choosing Bank of Abyssinia. A text message will confirm receipt and include a link to sign your request.'
-        : 'A text message will confirm receipt and include a link to sign your request.';
+        ? 'Thank you for choosing Bank of Abyssinia! We have received your request to participate in our “Gold for Our Gold Customers” campaign. Our team will contact you shortly.'
+        : 'Thank you for choosing Bank of Abyssinia! We have successfully received your request. Our team will contact you shortly.';
+    const confirmNoticeEn = $('#confirmNoticeEn');
+    if (confirmNoticeEn) {
+      confirmNoticeEn.textContent =
+        state.theme === 'conv'
+          ? 'You will receive an SMS confirmation with a link to review and sign your request.'
+          : 'You will receive an SMS with a link to review and sign your request.';
+    }
 
     confirmLeadMeta.innerHTML = `
       <div><strong>Name</strong><span>${payload.fullName}</span></div>

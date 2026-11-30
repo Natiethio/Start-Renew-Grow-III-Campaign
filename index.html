@@ -1030,12 +1030,12 @@
       background-image: url("assets/ifb-pattern.png");
       background-size: 520px;
       background-repeat: repeat;
-      opacity: 0.42;
+      opacity: 0.65;
       mix-blend-mode: overlay;
     }
 
     .hero-i .pt {
-      opacity: 0.24;
+      opacity: 0.28;
       mix-blend-mode: soft-light;
     }
 
@@ -1151,7 +1151,7 @@
     }
 
     .sec-i .pt {
-      opacity: 0.09;
+      opacity: 0.07;
       background-size: 560px;
       mix-blend-mode: normal;
       filter: brightness(0) saturate(100%) invert(24%) sepia(69%) saturate(1478%) hue-rotate(145deg) brightness(92%) contrast(101%);
@@ -2860,11 +2860,32 @@
     }
 
     .hero-pattern-rule {
+      position: relative;
+      overflow: hidden;
       width: min(100%, 480px);
-      height: 18px;
+      height: 24px;
       margin: 12px 0 14px 0;
-      background: url("assets/pattern-gold.webp") left center/auto 18px repeat-x;
-      opacity: .62
+      background: url("assets/pattern-gold.webp") left center/auto 24px repeat-x;
+      opacity: .90
+    }
+
+    .hero-pattern-rule::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 25%, rgba(254, 247, 175, .95) 48%, rgba(255, 255, 255, .9) 50%, rgba(254, 247, 175, .95) 52%, transparent 75%);
+      background-size: 250% 100%;
+      -webkit-mask: url("assets/pattern-gold.webp") left center/auto 100% repeat-x;
+      mask: url("assets/pattern-gold.webp") left center/auto 100% repeat-x;
+      animation: gw-wave 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .hero-pattern-rule::after {
+        animation: none;
+        opacity: 0;
+      }
     }
 
     .hero-c .lead {
@@ -3024,9 +3045,9 @@
       }
 
       .hero-pattern-rule {
-        height: 16px;
+        height: 20px;
         margin: 10px 0 14px 0;
-        background-size: auto 16px
+        background-size: auto 22px
       }
 
       .gf {
@@ -3053,6 +3074,129 @@
       .confirm-primary-actions .btn {
         width: 100%
       }
+    }
+
+    /* Authoritative Confirmation View (Desktop + Mobile) */
+    .confirm-view {
+      border-radius: 20px;
+      border: 1px solid #e8dfca;
+      background: #fff;
+      filter: drop-shadow(0 16px 24px rgba(44, 31, 9, .12));
+    }
+    .confirm-welcome {
+      justify-content: flex-start;
+      background: radial-gradient(100% 90% at 30% 0, #2a1d0a 0%, #120d06 60%, #0f0b06 100%);
+    }
+    .confirm-head, .confirm-body { width: 100%; }
+    .confirm-icon {
+      background: #56D477;
+      margin: 0 0 28px;
+      box-shadow: 0 0 0 9px rgba(255, 255, 255, .10), 0 12px 28px rgba(0, 0, 0, .2);
+    }
+    .confirm-kicker {
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin: 0 0 8px;
+    }
+    .confirm-view h3 {
+      margin: 0 0 18px;
+      line-height: 1.1;
+    }
+    .confirm-msg {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      max-width: 420px;
+    }
+    .confirm-notice {
+      max-width: 420px;
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid rgba(231, 189, 71, .55);
+      background: rgba(231, 189, 71, .08);
+      border-radius: 10px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f3e7bd;
+    }
+    body[data-theme="ifb"] .confirm-notice {
+      border-color: rgba(155, 227, 208, .45);
+      background: rgba(255, 255, 255, .08);
+      color: #e6f7f1;
+    }
+
+    @media(max-width:800px) {
+      .confirm-view {
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #fdf5e2 0%, #fffaf0 100%);
+        filter: none;
+      }
+      body[data-theme="ifb"] .confirm-view {
+        background: linear-gradient(145deg, #eef7f4 0%, #f7fcfa 100%);
+      }
+      .confirm-welcome, body[data-theme="ifb"] .confirm-welcome {
+        background: none;
+        padding: 0;
+      }
+      .confirm-head {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 14px;
+        align-items: center;
+        padding: 14px 18px;
+        background: radial-gradient(120% 140% at 20% 0, #2a1d0a, #0f0b06);
+        border-bottom: 2px solid #c1952b;
+      }
+      body[data-theme="ifb"] .confirm-head {
+        background: linear-gradient(135deg, #0a5a43 0%, #07533d 55%, #054330 100%);
+        border-bottom-color: #9be3d0;
+      }
+      .confirm-icon, body[data-theme="ifb"] .confirm-icon {
+        width: 44px;
+        height: 44px;
+        grid-row: span 2;
+        margin: 0;
+        box-shadow: none;
+      }
+      .confirm-icon svg { width: 22px; height: 22px; }
+      .confirm-kicker {
+        margin: 0;
+        font-size: 10.5px;
+        letter-spacing: 2.4px;
+      }
+      .confirm-view h3 {
+        margin: 2px 0 0;
+        font-size: 20px;
+        line-height: 1.1;
+        color: #fff;
+      }
+      .confirm-body { padding: 20px 18px 4px; }
+      .confirm-msg, body[data-theme="ifb"] .confirm-msg {
+        max-width: none;
+        font-size: 14.5px;
+        color: #3d3524;
+        margin: 0 0 14px;
+      }
+      .confirm-notice {
+        max-width: none;
+        margin-top: 0;
+        padding: 13px 15px;
+        font-size: 14px;
+        color: #5a4410;
+        background: rgba(231, 189, 71, .18);
+        border-color: rgba(177, 133, 34, .6);
+      }
+      body[data-theme="ifb"] .confirm-notice {
+        color: #093d2e;
+        background: rgba(0, 100, 83, .08);
+        border-color: rgba(0, 100, 83, .35);
+      }
+      .confirm-details, body[data-theme="ifb"] .confirm-details {
+        padding: 20px 18px 28px;
+        background: transparent;
+      }
+      .confirm-primary-actions { flex-direction: column; width: 100%; }
+      .confirm-primary-actions .btn, .confirm-actions .btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -3575,13 +3719,19 @@
           <!-- Confirmation View (Section 3.3) -->
           <div class="confirm-view" id="confirmationView" style="display:none;">
             <section class="confirm-welcome" aria-labelledby="confirmTitle">
-              <div class="confirm-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m5 12 4 4L19 6" />
-                </svg></div>
-              <div class="confirm-kicker">REQUEST STATUS</div>
-              <h3 id="confirmTitle">Request received</h3>
-              <p class="confirm-msg" id="confirmMsgEn"></p>
+              <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 12 4 4L19 6" />
+                  </svg></div>
+                <div class="confirm-kicker">REQUEST STATUS</div>
+                <h3 id="confirmTitle">Request received</h3>
+              </div>
+              <div class="confirm-body">
+                <p class="confirm-msg" id="confirmMsgEn"></p>
+                <div class="confirm-notice" id="confirmNoticeEn">You will receive an SMS confirmation with a link to
+                  review and sign your request.</div>
+              </div>
             </section>
             <section class="confirm-details" aria-label="Request details and next steps">
               <div class="confirm-section-title">YOUR REQUEST</div>
@@ -3708,9 +3858,16 @@
     if (new URLSearchParams(location.search).get('preview') === 'success') {
       document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('#screen1Gate').style.display = 'none';
-        document.querySelector('#formContainerCard').style.display = 'block';
+        document.querySelector('#formContainerCard').style.display = 'none';
         document.querySelector('#crmLeadForm').style.display = 'none';
-        document.querySelector('#confirmMsgEn').textContent = 'Thank you for choosing Bank of Abyssinia. A text message will confirm receipt and include a link to sign your request.';
+        document.querySelector('#confirmMsgEn').textContent =
+          document.body.dataset.theme === 'ifb'
+            ? 'Thank you for choosing Bank of Abyssinia! We have successfully received your request. Our team will contact you shortly.'
+            : 'Thank you for choosing Bank of Abyssinia! We have received your request to participate in our “Gold for Our Gold Customers” campaign. Our team will contact you shortly.';
+        document.querySelector('#confirmNoticeEn').textContent =
+          document.body.dataset.theme === 'ifb'
+            ? 'You will receive an SMS with a link to review and sign your request.'
+            : 'You will receive an SMS confirmation with a link to review and sign your request.';
         document.querySelector('#confirmLeadMeta').innerHTML = '<div><strong>Name</strong><span>Abebe Kebede</span></div><div><strong>Mobile</strong><span>+251 911 234 567</span></div><div><strong>Branch</strong><span>Bole Branch, Addis Ababa</span></div><div><strong>Products</strong><span>Mobile Banking, Debit Card</span></div>';
         document.querySelector('#confirmationView').style.display = 'grid';
         document.querySelector('#join').scrollIntoView();
