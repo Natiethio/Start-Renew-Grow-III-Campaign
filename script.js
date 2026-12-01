@@ -275,100 +275,264 @@
   }
 
   // -------------------------------------------------------------
-  // 5b. Bi-Weekly Draw Rotating Spotlight
+  // 5b. Bi-Weekly Draw 3D Spinning Carousel
   // -------------------------------------------------------------
   function initDrawRotation() {
-    const bwEl = $('#bw');
+    const drawSec = $('#drawSec');
+    const ring = $('#drawRing');
+    const scene = $('#drawScene');
     const dotsWrap = $('#drawDots');
     const prevBtn = $('#drawPrev');
     const nextBtn = $('#drawNext');
-    if (!bwEl || !dotsWrap) return;
+    const st = $('#drawStatus');
+    const txt = $('#drawStTxt');
+    if (!drawSec || !ring || !scene) return;
 
-    const cards = [...bwEl.querySelectorAll('.pc')];
-    const dots = [...dotsWrap.querySelectorAll('button')];
-    if (!cards.length) return;
+    const prizes = [
+      ['DRAW 01', 'Smart TVs', 'Upgrade your living room. Lucky winners are drawn every two weeks.', 'assets/prize-tv.png', '4K Smart TV Prize'],
+      ['DRAW 02', 'Mobile phones', 'The latest smartphones go to our customers, drawn every two weeks.', 'assets/prize-phone.png', 'Smartphone Prize'],
+      ['DRAW 03', 'Prepaid gift cards', 'Spend them your way. Winners are drawn every two weeks.', 'assets/prize-giftcard.png', 'Prepaid Gift Card Prize']
+    ];
 
-    let activeIdx = 0;
+    const N = 9;
+    const A = 40;
+    ring.innerHTML = Array.from({ length: N }, (_, k) => {
+      const i = k % 3;
+      const p = prizes[i];
+      return `
+        <article class="pc">
+          <span class="badge">BI-WEEKLY DRAW</span>
+          <div class="stage"><img src="${p[3]}" alt="${p[4]}"></div>
+          <span class="draw-tag">${p[0]}</span>
+          <h3>${p[1]}</h3>
+          <p>${p[2]}</p>
+        </article>`;
+    }).join('');
+
+    const cards = [...ring.querySelectorAll('.pc')];
+    const dots = dotsWrap ? [...dotsWrap.querySelectorAll('button')] : [];
+    const mob = () => window.matchMedia('(max-width:700px)').matches;
+    const Rv = () => parseFloat(getComputedStyle(drawSec).getPropertyValue('--R')) || 540;
+    const cl = (x, a, b) => Math.min(b, Math.max(a, x));
+    const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+    let v = 0;
+    let cur = 0;
+    let started = false;
+    let busy = false;
+    let raf = 0;
     let timer = null;
+    let inView = false;
+    let hover = false;
 
-    function setSpotlight(idx, syncScroll = true) {
-      activeIdx = (idx + cards.length) % cards.length;
-      const leftIdx = (activeIdx - 1 + cards.length) % cards.length;
-      const rightIdx = (activeIdx + 1) % cards.length;
-      cards.forEach((c, i) => {
-        if (i === activeIdx) c.setAttribute('data-pos', 'center');
-        else if (i === leftIdx) c.setAttribute('data-pos', 'left');
-        else if (i === rightIdx) c.setAttribute('data-pos', 'right');
+    const setInd = (idx) => dots.forEach((b, k) => b.classList.toggle('on', k === idx));
+
+    function layout(pos) {
+      const R = Rv();
+      const m = mob();
+      cards.forEach((c, k) => {
+        let d = (((k - pos) % N) + N) % N;
+        if (d > N / 2) d -= N;
+        const phi = d * A;
+        const ap = Math.abs(phi);
+        const r = (phi * Math.PI) / 180;
+        const op = m
+          ? cl(1 - (ap - 6) / 26, 0, 1)
+          : ap <= 40
+            ? 1 - (0.3 * ap) / 40
+            : 0.7 * cl(1 - (ap - 40) / 40, 0, 1);
+        c.style.transform = `translateX(${Math.sin(r) * R}px) translateZ(${(Math.cos(r) - 1) * R}px) rotateY(${phi}deg) scale(${1 - 0.06 * cl(ap / 40, 0, 1)})`;
+        c.style.opacity = op;
+        c.style.visibility = op <= 0.01 ? 'hidden' : 'visible';
+        c.classList.toggle('front', ap < 8);
       });
-      dots.forEach((d, i) => d.classList.toggle('on', i === activeIdx));
-      if (syncScroll && window.matchMedia('(max-width: 860px)').matches) {
-        const card = cards[activeIdx];
-        bwEl.scrollTo({ left: card.offsetLeft - (bwEl.clientWidth - card.clientWidth) / 2, behavior: 'smooth' });
+    }
+
+    function fit() {
+      cards.forEach((c) => (c.style.height = ''));
+      const h = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => (c.style.height = `${h}px`));
+      scene.style.height = `${h + 90}px`;
+      layout(v);
+    }
+
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    function spinTo(deltaSlots, nextCur, durMs) {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      busy = true;
+      started = true;
+      cur = ((nextCur % 3) + 3) % 3;
+      const from = v;
+      const to = from + deltaSlots;
+      const dur = reduce ? 10 : durMs;
+      const t0 = performance.now();
+
+      cards.forEach((c) => c.classList.remove('won'));
+      if (st) st.classList.remove('done');
+      if (txt) txt.innerHTML = 'Drawing<span class="dotsx"><i></i><i></i><i></i></span>';
+      setInd(cur);
+
+      (function frame(now) {
+        const t = cl((now - t0) / dur, 0, 1);
+        v = from + (to - from) * ease(t);
+        layout(v);
+        if (t < 1) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          v = to;
+          layout(v);
+          cards[((Math.round(v) % N) + N) % N].classList.add('won');
+          if (st) st.classList.add('done');
+          if (txt) txt.textContent = `${prizes[cur][0]} · ${prizes[cur][1]}`;
+          busy = false;
+          schedule();
+        }
+      })(t0);
+    }
+
+    function spin(targetIdx = null, fullTurn = true) {
+      const first = !started && targetIdx === null;
+      if (targetIdx === null) {
+        const nextCur = first ? 0 : (cur + 1) % 3;
+        const deltaSlots = first ? N : N + 1;
+        spinTo(deltaSlots, nextCur, first ? 4200 : 4800);
+      } else {
+        const nextCur = ((targetIdx % 3) + 3) % 3;
+        let step = (nextCur - cur + 3) % 3;
+        if (step === 0 && !first) step = 3;
+        const deltaSlots = (fullTurn ? N : 0) + step;
+        spinTo(deltaSlots, nextCur, fullTurn ? 4800 : 750);
       }
     }
 
-    function startTimer() {
-      stopTimer();
-      if (window.matchMedia('(max-width: 860px)').matches) return;
-      timer = setInterval(() => setSpotlight(activeIdx + 1), 3600);
+    function schedule() {
+      clearTimeout(timer);
+      if (!inView || hover) return;
+      timer = setTimeout(() => spin(null, true), 6000);
     }
-
-    function stopTimer() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
-    cards.forEach((card, i) => {
-      card.addEventListener('click', () => {
-        setSpotlight(i);
-        startTimer();
-      });
-    });
 
     dots.forEach((dot, i) => {
       dot.addEventListener('click', () => {
-        setSpotlight(i);
-        startTimer();
+        if (i === cur && !busy) return;
+        const currentSlot = Math.round(v);
+        const curMod = ((currentSlot % 3) + 3) % 3;
+        let step = (i - curMod + 3) % 3;
+        if (step === 0) step = 0;
+        const targetV = currentSlot + step;
+        spinTo(targetV - v, i, 700);
       });
     });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        setSpotlight(activeIdx - 1);
-        startTimer();
+        const targetV = Math.round(v) - 1;
+        spinTo(targetV - v, cur - 1, 700);
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        setSpotlight(activeIdx + 1);
-        startTimer();
+        const targetV = Math.round(v) + 1;
+        spinTo(targetV - v, cur + 1, 700);
       });
     }
 
-    bwEl.addEventListener('mouseenter', stopTimer);
-    bwEl.addEventListener('mouseleave', startTimer);
+    let dragging = false;
+    let didDrag = false;
+    let dragStartX = 0;
+    let dragStartV = 0;
+    let lastDragX = 0;
+    let lastDragT = 0;
+    let dragVel = 0;
 
-    let swipeTimer = null;
-    bwEl.addEventListener('scroll', () => {
-      if (!window.matchMedia('(max-width: 860px)').matches) return;
-      clearTimeout(swipeTimer);
-      stopTimer();
-      swipeTimer = setTimeout(() => {
-        const center = bwEl.scrollLeft + bwEl.clientWidth / 2;
-        const nearest = cards.reduce((best, card, i) => {
-          const cardCenter = card.offsetLeft + card.clientWidth / 2;
-          return Math.abs(cardCenter - center) < Math.abs(cards[best].offsetLeft + cards[best].clientWidth / 2 - center) ? i : best;
-        }, 0);
-        setSpotlight(nearest, false);
-        startTimer();
-      }, 120);
-    }, { passive: true });
+    scene.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragStartV = v;
+      lastDragX = e.clientX;
+      lastDragT = performance.now();
+      dragVel = 0;
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      busy = false;
+      scene.classList.add('dragging');
+      if (scene.setPointerCapture) {
+        try { scene.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
 
-    setSpotlight(0);
-    startTimer();
+    scene.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) {
+        if (!didDrag) {
+          didDrag = true;
+          cards.forEach((c) => c.classList.remove('won'));
+          if (st) st.classList.remove('done');
+          if (txt) txt.innerHTML = 'Drawing<span class="dotsx"><i></i><i></i><i></i></span>';
+        }
+        const scalePx = mob() ? 190 : 250;
+        v = dragStartV - dx / scalePx;
+        layout(v);
+      }
+      const now = performance.now();
+      const dt = Math.max(1, now - lastDragT);
+      dragVel = (e.clientX - lastDragX) / dt;
+      lastDragX = e.clientX;
+      lastDragT = now;
+    });
+
+    function finishDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      scene.classList.remove('dragging');
+      if (scene.releasePointerCapture && e && e.pointerId !== undefined) {
+        try { scene.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (!didDrag) return;
+
+      const dx = (e ? e.clientX : lastDragX) - dragStartX;
+      const dir = dx < 0 || (Math.abs(dx) < 10 && dragVel < 0) ? 1 : -1;
+      const baseSlot = Math.round(dragStartV);
+      const targetV = baseSlot + dir * (N + 1);
+      const targetCur = ((targetV % 3) + 3) % 3;
+      spinTo(targetV - v, targetCur, 2400);
+    }
+
+    scene.addEventListener('pointerup', finishDrag);
+    scene.addEventListener('pointercancel', finishDrag);
+
+    // Prevent native image ghost-drag on desktop
+    scene.addEventListener('dragstart', (e) => e.preventDefault());
+
+    scene.addEventListener('mouseenter', () => {
+      hover = true;
+      clearTimeout(timer);
+    });
+    scene.addEventListener('mouseleave', () => {
+      hover = false;
+      if (!busy) schedule();
+    });
+
+    new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView) {
+          if (!started) setTimeout(() => spin(null, true), 500);
+          else if (!busy) schedule();
+        } else {
+          clearTimeout(timer);
+        }
+      },
+      { threshold: 0.1 }
+    ).observe(drawSec);
   }
 
   // -------------------------------------------------------------
@@ -540,6 +704,140 @@
     renderProducts();
   }
 
+  const customSelectRegistry = new Map();
+
+  function syncCustomSelect(selectEl) {
+    const api = customSelectRegistry.get(selectEl);
+    if (api) api.sync();
+  }
+
+  function initCustomSelect(selectEl, searchPlaceholder = 'Search...') {
+    if (!selectEl || customSelectRegistry.has(selectEl)) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'csel';
+    selectEl.parentNode.insertBefore(wrap, selectEl);
+    wrap.appendChild(selectEl);
+    selectEl.classList.add('csel-native');
+    selectEl.tabIndex = -1;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'csel-trigger form-control';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = `<span class="csel-val"></span><svg class="csel-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+
+    const panel = document.createElement('div');
+    panel.className = 'csel-panel';
+    panel.setAttribute('role', 'listbox');
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.className = 'csel-search';
+    searchInput.placeholder = searchPlaceholder;
+    searchInput.autocomplete = 'off';
+
+    const list = document.createElement('div');
+    list.className = 'csel-list';
+
+    panel.appendChild(searchInput);
+    panel.appendChild(list);
+    wrap.appendChild(trigger);
+    wrap.appendChild(panel);
+
+    const valSpan = trigger.querySelector('.csel-val');
+
+    function close() {
+      wrap.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function open() {
+      document.querySelectorAll('.csel.open').forEach((other) => {
+        if (other !== wrap) {
+          other.classList.remove('open');
+          const btn = other.querySelector('.csel-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      wrap.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      searchInput.value = '';
+      renderOptions('');
+      setTimeout(() => searchInput.focus(), 10);
+    }
+
+    function renderOptions(query) {
+      const q = query.trim().toLowerCase();
+      list.innerHTML = '';
+      const opts = [...selectEl.options].filter((o) => o.value !== '');
+      const matched = q ? opts.filter((o) => o.textContent.toLowerCase().includes(q)) : opts;
+
+      if (!matched.length) {
+        const empty = document.createElement('div');
+        empty.className = 'csel-empty';
+        empty.textContent = 'No matching options';
+        list.appendChild(empty);
+        return;
+      }
+
+      matched.forEach((o) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'csel-opt' + (o.value === selectEl.value ? ' sel' : '');
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', o.value === selectEl.value ? 'true' : 'false');
+        item.textContent = o.textContent;
+        item.addEventListener('click', () => {
+          selectEl.value = o.value;
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          syncLabel();
+          close();
+          trigger.focus();
+        });
+        list.appendChild(item);
+      });
+    }
+
+    function syncLabel() {
+      const selected = selectEl.options[selectEl.selectedIndex];
+      const text = selected ? selected.textContent : '';
+      const isPlaceholder = !selectEl.value;
+      valSpan.textContent = text;
+      valSpan.classList.toggle('is-placeholder', isPlaceholder);
+    }
+
+    function sync() {
+      syncLabel();
+      if (wrap.classList.contains('open')) renderOptions(searchInput.value);
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrap.classList.contains('open')) close();
+      else open();
+    });
+
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    searchInput.addEventListener('input', () => renderOptions(searchInput.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        close();
+        trigger.focus();
+      }
+    });
+
+    selectEl.addEventListener('change', syncLabel);
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    customSelectRegistry.set(selectEl, { sync });
+    sync();
+  }
+
   function populateCities() {
     citySelect.innerHTML = '';
     if (state.locationType === 'Addis Ababa') {
@@ -558,6 +856,7 @@
       });
       state.selectedCity = others[0];
     }
+    syncCustomSelect(citySelect);
     populateBranches();
   }
 
@@ -570,6 +869,7 @@
       opt.textContent = b;
       branchSelect.appendChild(opt);
     });
+    syncCustomSelect(branchSelect);
   }
 
   function renderProducts() {
@@ -903,6 +1203,8 @@
     renderPrizes();
     initDrawRotation();
     initHeroCanvas();
+    initCustomSelect(citySelect, 'Search city...');
+    initCustomSelect(branchSelect, 'Search branch or area (Bole, Megenagna...)');
     populateCities();
     updateFlowUI();
     bindEvents();

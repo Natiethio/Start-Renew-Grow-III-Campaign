@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <title>Start, Renew &amp; Grow III · Bank of Abyssinia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="description"
     content="Bank of Abyssinia Start, Renew &amp; Grow III Campaign. Gold for our Gold Customers — Deposit, transact, and compete for up to 100 g of gold.">
   <style>
@@ -23,7 +24,7 @@
       --green-l: #19644f;
       --ink: #16120b;
       --muted: #6b6657;
-      --font: 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
+      --font: 'Inter', 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
       --r: 12px;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
@@ -55,6 +56,11 @@
 
     body[data-theme="ifb"] {
       background: #eef5f1;
+    }
+
+    .hero-c,
+    .hero-i {
+      font-family: 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
     }
 
     a {
@@ -1812,6 +1818,18 @@
       color: #fff;
     }
 
+    .confirm-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .confirm-body {
+      width: 100%;
+    }
+
     .confirm-icon {
       width: 64px;
       height: 64px;
@@ -1822,12 +1840,66 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 0 28px;
+      margin: 0 auto 28px;
       box-shadow: 0 0 0 9px rgba(255,255,255,.10), 0 12px 28px rgba(0,0,0,.2);
     }
 
     body[data-theme="ifb"] .confirm-icon {
       background: #56D477;
+    }
+
+    body[data-theme="ifb"] .confirm-welcome {
+      background: linear-gradient(135deg, #0a5a43 0%, #07533d 55%, #054330 100%);
+    }
+
+    body[data-theme="ifb"] .confirm-kicker {
+      color: #9be3d0;
+    }
+
+    body[data-theme="ifb"] .confirm-msg {
+      color: #d6efe7;
+    }
+
+    body[data-theme="ifb"] .confirm-notice {
+      border-color: rgba(155, 227, 208, .45);
+      background: rgba(255, 255, 255, .08);
+      color: #e6f7f1;
+    }
+
+    body[data-theme="ifb"] .confirm-details {
+      background: linear-gradient(145deg, #eef7f4 0%, #f7fcfa 100%);
+    }
+
+    body[data-theme="ifb"] .confirm-section-title,
+    body[data-theme="ifb"] .confirm-next li > span,
+    body[data-theme="ifb"] .confirm-help a {
+      color: #006453;
+    }
+
+    body[data-theme="ifb"] .confirm-meta > div {
+      border-bottom-color: #c2ddd3;
+    }
+
+    body[data-theme="ifb"] .confirm-meta strong {
+      color: #4e6b62;
+    }
+
+    body[data-theme="ifb"] .confirm-meta span {
+      color: #092c22;
+    }
+
+    body[data-theme="ifb"] .confirm-next p {
+      color: #17382e;
+    }
+
+    body[data-theme="ifb"] .confirm-help {
+      color: #4e6b62;
+    }
+
+    body[data-theme="ifb"] .confirm-actions .outline-dark {
+      border-color: #bfe0d5;
+      background: #fff;
+      color: #054330;
     }
 
     .confirm-kicker {
@@ -2552,39 +2624,52 @@
         background: linear-gradient(145deg, #fdf5e2 0%, #fffaf0 100%);
         filter: none;
       }
+      body[data-theme="ifb"] .confirm-view {
+        background: linear-gradient(145deg, #eef7f4 0%, #f7fcfa 100%);
+      }
       /* Strip the full dark background from the welcome section */
-      .confirm-welcome {
+      .confirm-welcome,
+      body[data-theme="ifb"] .confirm-welcome {
         background: none;
         padding: 0;
       }
-      /* Compact dark header bar: icon + kicker + title inline */
+      /* Compact dark header bar: centered icon + kicker + title */
       .confirm-head {
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        column-gap: 14px;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        padding: 14px 18px;
+        text-align: center;
+        gap: 6px;
+        width: 100%;
+        padding: 20px 18px;
         background: radial-gradient(120% 140% at 20% 0, #2a1d0a, #0f0b06);
         border-bottom: 2px solid #c1952b;
       }
-      .confirm-icon {
-        width: 44px;
-        height: 44px;
-        grid-row: span 2;
-        margin: 0;
+      body[data-theme="ifb"] .confirm-head {
+        background: linear-gradient(135deg, #0a5a43 0%, #07533d 55%, #054330 100%);
+        border-bottom-color: #9be3d0;
+      }
+      .confirm-icon,
+      body[data-theme="ifb"] .confirm-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 6px;
         box-shadow: none;
         flex-shrink: 0;
       }
-      .confirm-icon svg { width: 22px; height: 22px; }
+      .confirm-icon svg { width: 24px; height: 24px; }
       .confirm-kicker {
         margin: 0;
         font-size: 10.5px;
         letter-spacing: 2.4px;
         color: #c08c22;
       }
+      body[data-theme="ifb"] .confirm-kicker {
+        color: #9be3d0;
+      }
       .confirm-view h3 {
-        margin: 2px 0 0;
-        font-size: 20px;
+        margin: 0;
+        font-size: 22px;
         line-height: 1.1;
         color: #fff;
       }
@@ -2592,7 +2677,8 @@
       .confirm-body {
         padding: 20px 18px 4px;
       }
-      .confirm-msg {
+      .confirm-msg,
+      body[data-theme="ifb"] .confirm-msg {
         max-width: none;
         font-size: 14.5px;
         color: #3d3524;
@@ -2607,8 +2693,14 @@
         background: rgba(231,189,71,.18);
         border-color: rgba(177,133,34,.6);
       }
+      body[data-theme="ifb"] .confirm-notice {
+        color: #093d2e;
+        background: rgba(0,100,83,.08);
+        border-color: rgba(0,100,83,.35);
+      }
       /* Details panel */
-      .confirm-details {
+      .confirm-details,
+      body[data-theme="ifb"] .confirm-details {
         padding: 20px 18px 28px;
         background: transparent;
       }

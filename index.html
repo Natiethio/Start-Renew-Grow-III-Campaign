@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <title>Start, Renew &amp; Grow III · Bank of Abyssinia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="description"
     content="Bank of Abyssinia Start, Renew &amp; Grow III Campaign. Gold for our Gold Customers — Deposit, transact, and compete for up to 100 g of gold.">
   <style>
@@ -23,7 +24,7 @@
       --green-l: #19644f;
       --ink: #16120b;
       --muted: #6b6657;
-      --font: 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
+      --font: 'Inter', 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
       --r: 12px;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
@@ -55,6 +56,11 @@
 
     body[data-theme="ifb"] {
       background: #eef5f1;
+    }
+
+    .hero-c,
+    .hero-i {
+      font-family: 'Segoe UI', 'Nyala', 'Noto Sans Ethiopic', Arial, sans-serif;
     }
 
     a {
@@ -590,7 +596,7 @@
     }
 
     .kick {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 3px;
       color: #9b6f10;
@@ -602,7 +608,7 @@
     }
 
     .sec-h h2 {
-      font-size: clamp(30px, 4vw, 44px);
+      font-size: clamp(34px, 4.4vw, 50px);
       line-height: 1.16;
       font-weight: 800;
       margin: 14px 0 0;
@@ -633,7 +639,7 @@
     }
 
     .sub-h span {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 3px;
       color: #9b6f10;
@@ -1035,7 +1041,7 @@
     }
 
     .hero-i .pt {
-      opacity: 0.28;
+      opacity: 0.35;
       mix-blend-mode: soft-light;
     }
 
@@ -1151,7 +1157,7 @@
     }
 
     .sec-i .pt {
-      opacity: 0.07;
+      opacity: 0.08;
       background-size: 560px;
       mix-blend-mode: normal;
       filter: brightness(0) saturate(100%) invert(24%) sepia(69%) saturate(1478%) hue-rotate(145deg) brightness(92%) contrast(101%);
@@ -1600,8 +1606,9 @@
 
     .form-control {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
+      min-height: 52px;
+      padding: 15px 18px;
+      border-radius: 14px;
       border: 1.5px solid #dfd3b4;
       background: #fff;
       color: var(--ink);
@@ -1648,11 +1655,12 @@
 
     .seg-btn {
       flex: 1;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
       border: 1.5px solid #dfd3b4;
       background: #fff;
       font-size: 14px;
@@ -1680,6 +1688,176 @@
       border-color: #006453;
       background: #e3f3ec;
       color: #004d40;
+    }
+
+    /* Custom Searchable Dropdowns */
+    .csel {
+      position: relative;
+      width: 100%;
+    }
+
+    .csel.open {
+      z-index: 40;
+    }
+
+    .csel-native {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+    }
+
+    .csel-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .csel.open .csel-trigger {
+      border-color: #d9a82e;
+      box-shadow: 0 0 0 3px rgba(241, 171, 21, 0.18);
+    }
+
+    body[data-theme="ifb"] .csel.open .csel-trigger {
+      border-color: #006453;
+      box-shadow: 0 0 0 3px rgba(0, 100, 83, 0.14);
+    }
+
+    .csel-val {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .csel-val.is-placeholder {
+      color: #8c8576;
+    }
+
+    .csel-chev {
+      flex: none;
+      color: #5b5548;
+      transition: transform 0.22s ease;
+    }
+
+    .csel.open .csel-chev {
+      transform: rotate(180deg);
+    }
+
+    .csel-panel {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #fff;
+      border: 1.5px solid #e6dbc0;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(22, 18, 11, 0.14);
+      z-index: 45;
+    }
+
+    body[data-theme="ifb"] .csel-panel {
+      border-color: #c2dcd2;
+      box-shadow: 0 18px 40px rgba(0, 100, 83, 0.14);
+    }
+
+    .csel.open .csel-panel {
+      display: block;
+    }
+
+    .csel-search {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1.5px solid #d9a82e;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .csel-search::placeholder {
+      color: #8c8576;
+    }
+
+    .csel-search:focus {
+      border-color: #c4911e;
+      box-shadow: 0 0 0 3px rgba(241, 171, 21, 0.16);
+    }
+
+    body[data-theme="ifb"] .csel-search {
+      border-color: #006453;
+    }
+
+    body[data-theme="ifb"] .csel-search:focus {
+      border-color: #004d40;
+      box-shadow: 0 0 0 3px rgba(0, 100, 83, 0.14);
+    }
+
+    .csel-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 4px;
+    }
+
+    .csel-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .csel-list::-webkit-scrollbar-thumb {
+      background: #d5cfbf;
+      border-radius: 999px;
+    }
+
+    .csel-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .csel-opt:hover {
+      background: #faf3dd;
+    }
+
+    .csel-opt.sel {
+      background: #fff5d9;
+      color: #7a5200;
+      font-weight: 700;
+    }
+
+    body[data-theme="ifb"] .csel-opt:hover {
+      background: #eef7f3;
+    }
+
+    body[data-theme="ifb"] .csel-opt.sel {
+      background: #e3f3ec;
+      color: #004d40;
+      font-weight: 700;
+    }
+
+    .csel-empty {
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #8c8576;
+      text-align: center;
     }
 
     .field-hint {
@@ -2026,7 +2204,7 @@
         gap: 18px;
       }
 
-      .pc {
+      .cards3 .pc {
         position: relative;
         width: 100%;
         max-width: 360px;
@@ -2036,7 +2214,7 @@
         transform: none !important;
       }
 
-      .pc[data-pos="center"] {
+      .cards3 .pc[data-pos="center"] {
         order: -1;
         min-height: auto;
         transform: none !important;
@@ -3087,10 +3265,20 @@
       justify-content: flex-start;
       background: radial-gradient(100% 90% at 30% 0, #2a1d0a 0%, #120d06 60%, #0f0b06 100%);
     }
-    .confirm-head, .confirm-body { width: 100%; }
+    .confirm-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+    .confirm-body { width: 100%; }
+    .confirm-icon,
+    body[data-theme="ifb"] .confirm-icon {
+      margin: 0 auto 28px;
+    }
     .confirm-icon {
       background: #56D477;
-      margin: 0 0 28px;
       box-shadow: 0 0 0 9px rgba(255, 255, 255, .10), 0 12px 28px rgba(0, 0, 0, .2);
     }
     .confirm-kicker {
@@ -3139,11 +3327,13 @@
         padding: 0;
       }
       .confirm-head {
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        column-gap: 14px;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        padding: 14px 18px;
+        text-align: center;
+        gap: 6px;
+        width: 100%;
+        padding: 20px 18px;
         background: radial-gradient(120% 140% at 20% 0, #2a1d0a, #0f0b06);
         border-bottom: 2px solid #c1952b;
       }
@@ -3152,21 +3342,20 @@
         border-bottom-color: #9be3d0;
       }
       .confirm-icon, body[data-theme="ifb"] .confirm-icon {
-        width: 44px;
-        height: 44px;
-        grid-row: span 2;
-        margin: 0;
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 6px;
         box-shadow: none;
       }
-      .confirm-icon svg { width: 22px; height: 22px; }
+      .confirm-icon svg { width: 24px; height: 24px; }
       .confirm-kicker {
         margin: 0;
         font-size: 10.5px;
         letter-spacing: 2.4px;
       }
       .confirm-view h3 {
-        margin: 2px 0 0;
-        font-size: 20px;
+        margin: 0;
+        font-size: 22px;
         line-height: 1.1;
         color: #fff;
       }
@@ -3198,6 +3387,250 @@
       .confirm-primary-actions { flex-direction: column; width: 100%; }
       .confirm-primary-actions .btn, .confirm-actions .btn { width: 100%; text-align: center; }
     }
+    /* 3D Spinning Bi-Weekly Draw Carousel (adapted from draw-section) */
+    .draw-wrap {
+      --w: 380px;
+      --R: 640px;
+      padding: 20px 0 8px;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      width: 100vw;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .draw-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0 0;
+      padding: 11px 24px;
+      border: 1px solid rgba(177, 133, 34, .5);
+      background: rgba(231, 189, 71, .12);
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #5a4410;
+      min-width: 260px;
+    }
+
+    .draw-status .st {
+      text-align: center;
+    }
+
+    .draw-status .dotsx {
+      display: inline-flex;
+      gap: 3px;
+      margin-left: 4px;
+    }
+
+    .draw-status .dotsx i {
+      width: 5px;
+      height: 5px;
+      background: #b18522;
+      opacity: .25;
+      animation: drawBlink 1s infinite;
+    }
+
+    .draw-status .dotsx i:nth-child(2) { animation-delay: .2s; }
+    .draw-status .dotsx i:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes drawBlink {
+      50% { opacity: 1; }
+    }
+
+    .draw-status.done .dotsx { display: none; }
+
+    .draw-status .reel {
+      display: flex;
+      gap: 3px;
+    }
+
+    .draw-status .reel b {
+      transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .3s;
+      width: 22px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #16120b;
+      color: #f6d868;
+      border-radius: 5px;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .draw-scene {
+      position: relative;
+      height: 480px;
+      perspective: 1600px;
+      margin-top: 6px;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .draw-scene.dragging {
+      cursor: grabbing;
+    }
+
+    .draw-scene::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(520px, 90%);
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(246, 216, 104, .26), rgba(246, 216, 104, 0) 75%);
+      clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .draw-ring {
+      position: absolute;
+      left: 50%;
+      top: 44px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .draw-ring .pc {
+      position: absolute;
+      left: calc(var(--w)/-2);
+      top: 0;
+      width: var(--w);
+      min-height: 0;
+      display: block;
+      background: #fff;
+      border: 1px solid #eadfc0;
+      border-radius: 18px;
+      padding: 16px 16px 22px;
+      box-shadow: 0 12px 28px rgba(140, 100, 20, .12);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: border-color .4s, box-shadow .4s;
+      text-align: center;
+      cursor: pointer;
+      will-change: transform, opacity;
+    }
+
+    .draw-ring .pc.won {
+      border: 2px solid #d9a82a;
+      box-shadow: 0 0 0 7px rgba(231, 189, 71, .18), 0 26px 50px rgba(120, 85, 10, .22);
+    }
+
+    .draw-ring .stage {
+      width: min(100%, 260px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 2px solid #e3b43c;
+      background: radial-gradient(circle at 50% 38%, #fffaf0 0%, #f8ecc6 65%, #f1dc9d 100%);
+      box-shadow: inset 0 0 30px rgba(231, 189, 71, .22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .draw-ring .stage img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .draw-ring .pc.won .stage::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      width: 60px;
+      left: -30%;
+      background: linear-gradient(90deg, transparent, #fffa, transparent);
+      transform: skewX(-20deg);
+      animation: drawSweep 1.2s ease-out;
+    }
+
+    @keyframes drawSweep {
+      to { left: 130%; }
+    }
+
+    .draw-ring .draw-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #9b6f10;
+    }
+
+    .draw-ring .pc h3 {
+      margin: 6px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .draw-ring .pc p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #6b6657;
+    }
+
+    .draw-ring .badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #201500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f6d868, #e7bd47 45%, #b18522);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: .4s;
+    }
+
+    .draw-ring .pc.won .badge {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media(max-width:999px) {
+      .draw-wrap {
+        --w: 250px;
+        --R: 380px;
+      }
+    }
+
+    @media(max-width:700px) {
+      .draw-wrap {
+        --w: min(82vw, 320px);
+        --R: 260px;
+        padding: 16px 0 6px;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        width: 100vw;
+      }
+      .draw-status {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .draw-status .st {
+        min-width: 0;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 
@@ -3216,7 +3649,7 @@
         <div class="tog" id="tog" role="tablist" aria-label="Select Banking Option">
           <span class="ind"></span>
           <button type="button" data-t="conv" role="tab" aria-selected="true" class="on">Conventional</button>
-          <button type="button" data-t="ifb" role="tab" aria-selected="false">IFB</button>
+          <button type="button" data-t="ifb" role="tab" aria-selected="false">Ameen</button>
         </div>
 
         <!-- Language Dropdown -->
@@ -3286,7 +3719,7 @@
             </div>
           </div>
           <div class="pile">
-            <img src="gold-bars-boa.png" alt="Bank of Abyssinia 1000g Fine Gold Bars">
+            <img src="assets/gold-bars-boa.png" alt="Bank of Abyssinia 1000g Fine Gold Bars">
           </div>
         </div>
       </section>
@@ -3302,30 +3735,33 @@
           </div>
 
           <div class="sub-h"><span>THREE BI-WEEKLY PRIZE DRAWS</span></div>
-          <!-- <div class="draw-stage"><div class="draw-live-label"><span class="live-dot"></span><span>THE BI-WEEKLY SPOTLIGHT</span><small>Prize highlight rotates every few seconds</small></div> -->
-          <div class="cards3" id="bw"></div>
-          <div class="draw-controls" aria-label="Bi-weekly draw spotlight controls">
-            <button type="button" class="draw-nav" id="drawPrev" aria-label="Previous prize">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <div class="draw-dots" id="drawDots">
-              <button type="button" class="on" data-idx="0" aria-label="Draw 01: Smart TVs"></button>
-              <button type="button" data-idx="1" aria-label="Draw 02: Mobile phones"></button>
-              <button type="button" data-idx="2" aria-label="Draw 03: Prepaid gift cards"></button>
+          <div class="draw-wrap" id="drawSec">
+            <div class="draw-status" id="drawStatus"><span class="st" id="drawStTxt">Ready to draw</span></div>
+            <div class="draw-scene" id="drawScene">
+              <div class="draw-ring" id="drawRing"></div>
             </div>
-            <button type="button" class="draw-nav" id="drawNext" aria-label="Next prize">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
+            <div class="draw-controls" aria-label="Bi-weekly draw spotlight controls">
+              <button type="button" class="draw-nav" id="drawPrev" aria-label="Previous prize">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <div class="draw-dots" id="drawDots">
+                <button type="button" class="on" data-idx="0" aria-label="Draw 01: Smart TVs"></button>
+                <button type="button" data-idx="1" aria-label="Draw 02: Mobile phones"></button>
+                <button type="button" data-idx="2" aria-label="Draw 03: Prepaid gift cards"></button>
+              </div>
+              <button type="button" class="draw-nav" id="drawNext" aria-label="Next prize">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="sub-h"><span>GRAND FINALE · GOLD REWARDS</span></div>
+          <div class="sub-h"><span>GRAND FINALE · GOLD REWARDS</span></div>
         <!-- Exact 3-card alignment: 2nd Prize (Left), 1st Prize (Center Prominent), 3rd Prize (Right) in Light Mode -->
         <div class="gf" id="gf"></div>
     </div>
@@ -3776,7 +4212,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=20"></script>
   <script>
     document.querySelectorAll('.gold-wave').forEach(el => {
       const text = el.dataset.text || el.textContent;
