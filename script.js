@@ -58,7 +58,7 @@
     digitalCardIndividual: [
       { id: "Mobile Banking", name: "Mobile Banking", category: "Digital Services" },
       { id: "ATM Card", name: "ATM Card", category: "Debit Card" },
-      { id: "International Card", name: "International Card", category: "Visa / Mastercard" },
+      { id: "International Card", name: "International Card", category: "Phyical / Virtual" },
       { id: "USSD", name: "USSD (*815#)", category: "Feature Phone Banking" }
     ],
     businessMerchant: [
@@ -131,8 +131,47 @@
         b.setAttribute('aria-selected', String(isMatch));
       });
     }
+    const togMob = $('#togMob');
+    if (togMob) {
+      const lbl = $('#togMobLbl');
+      if (lbl) lbl.textContent = theme === 'ifb' ? 'Ameen' : 'Conventional';
+      togMob.querySelectorAll('.menu button').forEach((b) => {
+        b.classList.toggle('sel', b.dataset.t === theme);
+      });
+    }
     placeToggleIndicator();
     resetForm();
+  }
+
+  function initMobileThemeDropdown() {
+    const togMob = $('#togMob');
+    if (!togMob) return;
+    const btn = togMob.querySelector('button');
+    const lang = $('#lang');
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (lang) {
+        lang.classList.remove('open');
+        const langBtn = lang.querySelector('button');
+        if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+      }
+      const open = togMob.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    togMob.querySelectorAll('.menu button').forEach((item) => {
+      item.addEventListener('click', () => {
+        setTheme(item.dataset.t);
+        togMob.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      togMob.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
   }
 
   function initLangDropdown() {
@@ -142,6 +181,12 @@
     const lbl = $('#langLbl');
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const togMob = $('#togMob');
+      if (togMob) {
+        togMob.classList.remove('open');
+        const tmBtn = togMob.querySelector('button');
+        if (tmBtn) tmBtn.setAttribute('aria-expanded', 'false');
+      }
       const open = lang.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
     });
@@ -1173,10 +1218,22 @@
 
     function onScroll() {
       const y = window.scrollY;
+      const isMobile = window.matchMedia('(max-width: 860px)').matches;
       const activeHero = document.body.dataset.theme === 'ifb' ? $('.hero-i') : $('.hero-c');
       const heroBottom = activeHero ? activeHero.offsetTop + activeHero.offsetHeight : 640;
 
-      if (y <= 80) {
+      if (isMobile) {
+        if (y <= 80) {
+          header.classList.remove('hd-hidden', 'hd-stuck');
+        } else if (y > lastY) {
+          // Scrolling down the page: hide header cleanly
+          header.classList.add('hd-hidden');
+        } else {
+          // Scrolling back up: reveal header
+          header.classList.remove('hd-hidden');
+          header.classList.toggle('hd-stuck', y >= heroBottom - 80);
+        }
+      } else if (y <= 80) {
         header.classList.remove('hd-hidden', 'hd-stuck');
       } else if (y < heroBottom - 80 && y > lastY) {
         // Scrolling down inside hero: hide smoothly upward
@@ -1196,6 +1253,7 @@
 
   function init() {
     initStarLogo();
+    initMobileThemeDropdown();
     initLangDropdown();
     initStickyHeader();
     placeToggleIndicator();

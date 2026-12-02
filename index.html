@@ -91,8 +91,27 @@
       display: block;
     }
 
+    .v-conv-mob,
+    .logo .v-conv-mob,
+    .tog-mob,
+    .hd-sep {
+      display: none !important;
+    }
+
     .v-conv-flex {
       display: flex;
+    }
+
+    @property --hd-rot {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes hdBorderSpin {
+      to {
+        --hd-rot: 360deg;
+      }
     }
 
     body[data-theme="ifb"] .v-ifb {
@@ -1036,13 +1055,13 @@
       background-image: url("assets/ifb-pattern.png");
       background-size: 520px;
       background-repeat: repeat;
-      opacity: 0.65;
-      mix-blend-mode: overlay;
+      opacity: 0.24;
+      mix-blend-mode: normal;
     }
 
     .hero-i .pt {
-      opacity: 0.35;
-      mix-blend-mode: soft-light;
+      opacity: 0.16;
+      mix-blend-mode: normal;
     }
 
     .hero-i::after {
@@ -1094,6 +1113,17 @@
 
     .hero-i .lead {
       color: #d6f0e8;
+    }
+
+    .hero-i .btn.line {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hero-i .btn.line:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .hero-i .eyebrow::before {
@@ -2122,33 +2152,148 @@
         padding: 64px 0;
       }
 
-      .hd {
-        height: 62px;
-        padding: 0 20px;
-        flex-wrap: nowrap;
-        gap: 8px;
+      header {
+        position: fixed;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        max-width: 420px;
+        margin: 0 auto;
+        border-radius: 20px;
+        border: 1px solid rgba(234, 223, 196, 0.9);
+        box-shadow: 0 10px 26px rgba(22, 18, 11, 0.14);
       }
 
-      .logo img {
-        height: 28px;
+      header::before {
+        content: "";
+        position: absolute;
+        inset: -1.5px;
+        border-radius: 21px;
+        padding: 2.5px;
+        background: conic-gradient(from var(--hd-rot), transparent 0deg 300deg, #b18522 315deg, #f1ab15 338deg, #7a4e00 355deg, transparent 360deg);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        animation: hdBorderSpin 4.5s linear infinite;
+      }
+
+      header.hd-hidden {
+        transform: translateY(-150%);
+      }
+
+      body[data-theme="ifb"] header {
+        background: rgba(7, 83, 61, 0.58);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow: 0 10px 28px rgba(3, 35, 25, 0.28);
+      }
+
+      body[data-theme="ifb"] header.hd-stuck {
+        background: #07533d;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      body[data-theme="ifb"] header::before {
+        background: conic-gradient(from var(--hd-rot), transparent 0deg 300deg, #34d399 315deg, #a7f3d0 338deg, #00c48c 355deg, transparent 360deg);
+      }
+
+      .wrap.hd {
+        height: 60px;
+        padding: 0 12px;
+        max-width: none;
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .logo .v-conv {
+        display: block;
+        height: 32px;
+        width: auto;
+      }
+
+      .logo .v-conv-mob {
+        display: none !important;
+      }
+
+      body[data-theme="ifb"] .logo .v-ifb {
+        height: 32px;
       }
 
       .hd-right {
+        margin-left: auto;
         gap: 8px;
+        flex-shrink: 0;
+        align-items: center;
       }
 
       .tog {
-        padding: 3px;
+        display: none;
       }
 
-      .tog button {
-        padding: 6px 10px;
-        font-size: 12px;
+      .tog-mob {
+        display: block !important;
+        position: relative;
+      }
+
+      .tog-mob>button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid #e9c972;
+        background: #fff4d6;
+        color: #201500;
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      body[data-theme="ifb"] .tog-mob>button {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+
+      .tog-mob .chev {
+        transition: transform 0.2s;
+      }
+
+      .tog-mob.open .chev {
+        transform: rotate(180deg);
+      }
+
+      .tog-mob .menu {
+        left: 0;
+        right: auto;
+        min-width: 148px;
+      }
+
+      .tog-mob.open .menu {
+        display: block;
+      }
+
+      .hd-sep {
+        display: block !important;
+        width: 1px;
+        height: 22px;
+        background: #dfd5bc;
+        flex: none;
+      }
+
+      body[data-theme="ifb"] .hd-sep {
+        background: rgba(255, 255, 255, 0.28);
       }
 
       .lang>button {
-        padding: 6px 9px;
-        font-size: 12px;
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 12.5px;
         gap: 5px;
       }
 
@@ -2159,12 +2304,29 @@
       .hero-c .in,
       .hero-i .in {
         grid-template-columns: 1fr;
-        padding: 40px 20px 56px;
+        padding: 114px 20px 56px;
         min-height: auto;
       }
 
       .hero-i .in {
-        padding: 36px 20px 52px;
+        padding: 114px 20px 0;
+        gap: 20px;
+      }
+
+      .ifb-hero-copy {
+        padding: 0 0 10px;
+      }
+
+      .tags {
+        justify-content: center;
+        text-align: center;
+        gap: 8px 16px;
+      }
+
+      .tags span+span {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
       }
 
       .cta {
@@ -2188,13 +2350,14 @@
       }
 
       .ifb-man-wrap {
-        order: -1;
+        order: 2;
+        margin-top: 4px;
       }
 
       .ifb-hero-img {
-        max-width: 320px;
+        max-width: 300px;
         height: auto;
-        max-height: 390px;
+        max-height: 360px;
       }
 
       .cards3 {
@@ -2280,8 +2443,8 @@
         padding: 0 18px;
       }
 
-      .hd {
-        padding: 0 16px;
+      .wrap.hd {
+        padding: 0 10px;
       }
 
       .hero-c .in,
@@ -2294,18 +2457,23 @@
         padding: 26px 18px;
       }
 
-      .logo img {
-        height: 24px;
+      .logo .v-conv {
+        height: 28px;
       }
 
-      .tog button {
-        padding: 5px 9px;
-        font-size: 11.5px;
+      body[data-theme="ifb"] .logo .v-ifb {
+        height: 28px;
+      }
+
+      .tog-mob>button {
+        padding: 6px 10px;
+        font-size: 12px;
+        gap: 5px;
       }
 
       .lang>button {
-        padding: 5px 8px;
-        font-size: 11.5px;
+        padding: 6px 9px;
+        font-size: 12px;
       }
 
       .opt {
@@ -3641,16 +3809,36 @@
     <div class="wrap hd">
       <a class="logo" href="#top" aria-label="Bank of Abyssinia Home">
         <img class="v-conv" src="assets/boa-logo.png" alt="Bank of Abyssinia">
+        <img class="v-conv-mob" src="assets/logomobile.png" alt="Bank of Abyssinia">
         <img class="v-ifb" src="assets/ameen-logo.png" alt="AbyssiniAmeen">
       </a>
 
       <div class="hd-right">
-        <!-- Banking Option Selector (Header Only) -->
+        <!-- Banking Option Selector (Desktop Header) -->
         <div class="tog" id="tog" role="tablist" aria-label="Select Banking Option">
           <span class="ind"></span>
-          <button type="button" data-t="conv" role="tab" aria-selected="true" class="on">Conventional</button>
+          <button type="button" data-t="conv" role="tab" aria-selected="true" class="on">Conv<span class="hd-full">entional</span></button>
           <button type="button" data-t="ifb" role="tab" aria-selected="false">Ameen</button>
         </div>
+
+        <!-- Banking Option Dropdown (Mobile Header) -->
+        <div class="tog-mob" id="togMob">
+          <button type="button" aria-haspopup="true" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 18h20M12 3l9 5H3l9-5z" />
+            </svg>
+            <span id="togMobLbl">Conventional</span>
+            <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 9l6 6 6-6H6z" />
+            </svg>
+          </button>
+          <div class="menu">
+            <button type="button" data-t="conv" class="sel">Conventional</button>
+            <button type="button" data-t="ifb">Ameen</button>
+          </div>
+        </div>
+        <span class="hd-sep" aria-hidden="true"></span>
 
         <!-- Language Dropdown -->
         <div class="lang" id="lang">
@@ -3790,7 +3978,7 @@
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <a class="btn line" href="#prizes-i">Explore IFB solutions</a>
+              <a class="btn line" href="#prizes-i">Explore Ameen solutions</a>
             </div>
             <div class="tags">
               <span>INTEREST-FREE SAVING ACCOUNT</span>
@@ -4212,7 +4400,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=23"></script>
   <script>
     document.querySelectorAll('.gold-wave').forEach(el => {
       const text = el.dataset.text || el.textContent;
