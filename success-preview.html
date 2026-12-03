@@ -2651,13 +2651,16 @@
       }
       .confirm-icon,
       body[data-theme="ifb"] .confirm-icon {
-        width: 48px;
-        height: 48px;
-        margin: 0 auto 6px;
-        box-shadow: none;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        box-shadow: 0 0 0 9px rgba(255, 255, 255, .14), 0 12px 28px rgba(0, 0, 0, .22);
         flex-shrink: 0;
       }
-      .confirm-icon svg { width: 24px; height: 24px; }
+      body[data-theme="ifb"] .confirm-icon {
+        box-shadow: 0 0 0 9px rgba(255, 255, 255, .22), 0 12px 28px rgba(3, 35, 25, .28);
+      }
+      .confirm-icon svg { width: 30px; height: 30px; }
       .confirm-kicker {
         margin: 0;
         font-size: 10.5px;
@@ -2706,8 +2709,14 @@
       }
       /* Actions */
       .confirm-primary-actions { flex-direction: column; }
-      .confirm-primary-actions .btn { width: 100%; text-align: center; }
-      .confirm-actions .btn { width: 100%; }
+      .confirm-primary-actions .btn,
+      .confirm-actions .btn {
+        width: 100%;
+        min-height: 50px;
+        padding: 15px 22px;
+        font-size: 15px;
+        text-align: center;
+      }
     }
 
     @media(max-width:520px) {
@@ -3337,7 +3346,7 @@
           document.body.dataset.theme === 'ifb'
             ? 'You will receive an SMS with a link to review and sign your request.'
             : 'You will receive an SMS confirmation with a link to review and sign your request.';
-        document.querySelector('#confirmLeadMeta').innerHTML = '<div><strong>Name</strong><span>Abebe Kebede</span></div><div><strong>Mobile</strong><span>+251 911 234 567</span></div><div><strong>Branch</strong><span>Bole Branch, Addis Ababa</span></div><div><strong>Products</strong><span>Mobile Banking, Debit Card</span></div>';
+        document.querySelector('#confirmLeadMeta').innerHTML = '<div><strong>Name</strong><span>Abebe Kebede</span></div><div><strong>Application Category</strong><span>Individual</span></div><div><strong>Mobile</strong><span>+251 911 234 567</span></div><div><strong>Branch</strong><span>Bole Branch, Addis Ababa</span></div><div><strong>Products</strong><span>Mobile Banking, Debit Card</span></div>';
         document.querySelector('#confirmationView').style.display = 'grid';
         document.querySelector('#join').scrollIntoView();
       });

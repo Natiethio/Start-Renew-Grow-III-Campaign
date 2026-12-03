@@ -1066,6 +1066,7 @@
 
     confirmLeadMeta.innerHTML = `
       <div><strong>Name</strong><span>${payload.fullName}</span></div>
+      <div><strong>Application Category</strong><span>${payload.applicantCategory === 'Business' ? 'Business / Merchant' : 'Individual'}</span></div>
       <div><strong>Mobile</strong><span>${payload.mobileNumber}</span></div>
       <div><strong>Branch</strong><span>${payload.branch}, ${payload.city}</span></div>
       <div><strong>Products</strong><span>${payload.productsOfInterest.join(', ')}</span></div>
