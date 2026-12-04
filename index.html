@@ -475,6 +475,8 @@
       overflow: hidden;
       background: radial-gradient(120% 90% at 78% 40%, #2a1d0a 0%, #120d06 55%, #070503 100%);
       color: #fff;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
     }
 
     .hero-c canvas {
@@ -1072,6 +1074,8 @@
       overflow: hidden;
       background: linear-gradient(135deg, #0a5a43 0%, #07533d 55%, #054330 100%);
       color: #fff;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
     }
 
     .pt {
@@ -1086,7 +1090,7 @@
     }
 
     .hero-i .pt {
-      opacity: 0.10;
+      opacity: 0.11;
       mix-blend-mode: normal;
     }
 
@@ -1105,8 +1109,8 @@
       grid-template-columns: 0.92fr 1.08fr;
       gap: 40px;
       align-items: center;
-      padding: 40px 0 0;
-      min-height: 640px;
+      padding: 72px 0 0;
+      min-height: 680px;
     }
 
     .ifb-man-wrap {
@@ -1129,7 +1133,12 @@
 
     .ifb-hero-copy {
       align-self: center;
-      padding: 20px 0 52px;
+      padding: 28px 0 76px;
+    }
+
+    .hero-i h1 {
+      font-size: clamp(38px, 4.2vw, 52px);
+      line-height: 1.08;
     }
 
     .hero-i h1 .gt {
@@ -1237,16 +1246,136 @@
     .fc {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .ifb-banner-strip {
+      margin-top: 28px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0a5a43 0%, #07533d 60%, #054330 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 28px rgba(7, 83, 61, 0.14);
+    }
+
+    .ifb-banner-strip .am {
+      font-family: 'Noto Sans Ethiopic', var(--font);
+      font-size: 19px;
+      font-weight: 700;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.5;
+    }
+
+    .ifb-banner-strip .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ifb-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(155, 227, 208, 0.35);
+      color: #e6f7f1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .ifb-signoff {
+      margin-top: 32px;
+      padding: 20px 26px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid #cde2da;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ifb-signoff strong {
+      display: block;
+      font-size: 17px;
+      color: #07533d;
+    }
+
+    .ifb-signoff span {
+      font-size: 14px;
+      color: #5d716a;
+    }
+
+    @media (max-width: 860px) {
+      .ifb-banner-strip {
+        padding: 16px 18px;
+        gap: 12px;
+      }
+
+      .ifb-banner-strip .am {
+        font-size: 17.5px;
+      }
+
+      .ifb-signoff {
+        padding: 18px;
+      }
+
+      .ifb-signoff .btn {
+        width: 100%;
+      }
     }
 
     .fc div {
+      position: relative;
+      overflow: hidden;
       background: #fff;
       border: 1.5px solid #cde2da;
       border-radius: 18px;
       padding: 30px;
       box-shadow: 0 10px 26px rgba(0, 100, 83, 0.06);
+      transition: transform 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .fc div::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #0a5a43 0%, #07533d 55%, #054330 100%);
+      transform: translateY(-102%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .fc div > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .fc div:hover,
+    .fc div:active {
+      border-color: #07533d;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(7, 83, 61, 0.22);
+    }
+
+    .fc div:hover::before,
+    .fc div:active::before {
+      transform: translateY(0);
     }
 
     .fc .sq {
@@ -1260,12 +1389,14 @@
       justify-content: center;
       color: #006453;
       margin-bottom: 20px;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
     }
 
     .fc h3 {
       margin: 0 0 10px;
       font-size: 20px;
       color: #0f362c;
+      transition: color 0.3s ease;
     }
 
     .fc p {
@@ -1273,6 +1404,24 @@
       color: #5d716a;
       line-height: 1.55;
       font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .fc div:hover h3,
+    .fc div:active h3 {
+      color: #fff;
+    }
+
+    .fc div:hover p,
+    .fc div:active p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .fc div:hover .sq,
+    .fc div:active .sq {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
     }
 
     /* ==================== JOIN & DYNAMIC CRM FORM ==================== */
@@ -2020,13 +2169,23 @@
     }
 
     .sme-callout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
       background: #fff4d4;
       border: 1px solid #e7c56a;
-      font-size: 13.5px;
+      font-size: 14px;
+      line-height: 1.45;
       color: #4f3700;
+    }
+
+    .sme-info-ic {
+      flex: none;
+      width: 22px;
+      height: 22px;
     }
 
     body[data-theme="ifb"] .sme-callout {
@@ -2124,7 +2283,14 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-right: 22px;
+      margin-right: 0;
+    }
+
+    .ft > span:last-child {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
     }
 
     .soc {
@@ -2344,12 +2510,17 @@
       }
 
       .hero-i .in {
-        padding: 124px 20px 0;
-        gap: 28px;
+        padding: 118px 20px 0;
+        min-height: auto;
+        gap: 14px;
+      }
+
+      .hero-i h1 {
+        font-size: clamp(36px, 8.2vw, 44px);
       }
 
       .ifb-hero-copy {
-        padding: 0 0 18px;
+        padding: 0 0 6px;
       }
 
       .tags {
@@ -2497,6 +2668,7 @@
 
       .ft > span:last-child {
         display: flex;
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
         width: 100%;
@@ -3014,7 +3186,7 @@
       right: 0;
       top: 0;
       height: 12px;
-      background: url("assets/pattern-gold.webp") left center/auto 12px repeat-x;
+      background: url("assets/new-pattern.png") left center/auto 12px repeat-x;
       opacity: .78
     }
 
@@ -3292,19 +3464,20 @@
       width: min(100%, 480px);
       height: 24px;
       margin: 12px 0 14px 0;
-      background: url("assets/pattern-gold.webp") left center/auto 24px repeat-x;
-      opacity: .90
+      background: url("assets/new-pattern.png") left center/auto 24px repeat-x;
+      opacity: .88
     }
 
     .hero-pattern-rule::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(100deg, transparent 25%, rgba(254, 247, 175, .95) 48%, rgba(255, 255, 255, .9) 50%, rgba(254, 247, 175, .95) 52%, transparent 75%);
+      background: linear-gradient(100deg, transparent 22%, rgba(254, 247, 175, .95) 45%, #ffffff 50%, rgba(254, 247, 175, .95) 55%, transparent 78%);
       background-size: 250% 100%;
-      -webkit-mask: url("assets/pattern-gold.webp") left center/auto 100% repeat-x;
-      mask: url("assets/pattern-gold.webp") left center/auto 100% repeat-x;
-      animation: gw-wave 7s ease-in-out infinite;
+      -webkit-mask: url("assets/new-pattern.png") left center/auto 100% repeat-x;
+      mask: url("assets/new-pattern.png") left center/auto 100% repeat-x;
+      mix-blend-mode: screen;
+      animation: gw-wave 4.5s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -4066,9 +4239,9 @@
           </div>
           <div class="ifb-hero-copy">
             <div class="eyebrow"><b>ዕሴትዎን ያከበረ!</b><i>·</i><span>AbyssiniAmeen IFB</span></div>
-            <h1>Banking that <span class="gt">honors your values</span></h1>
-            <p class="lead">Experience authentic Interest-Free Banking vetted by our Sharia Advisory Committee. Open an
-              AbyssiniAmeen account and bank the way that fits your values.</p>
+            <h1>To our Gold customers,<br><span class="gt">a gold gift that<br>honors your value</span></h1>
+            <p class="lead">From Hidar 28 to Tir 30, 2019 E.C., bank with AbyssiniAmeen and enjoy a Sharia-compliant,
+              attractive and special incentive. Start today, renew your closeness, grow with us!</p>
             <div class="cta">
               <a class="btn white" href="#join">
                 Open an account
@@ -4077,27 +4250,49 @@
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <a class="btn line" href="#prizes-i">Explore Ameen solutions</a>
+              <a class="btn line" href="#prizes-i">See how to qualify</a>
             </div>
             <div class="tags">
-              <span>INTEREST-FREE SAVING ACCOUNT</span>
-              <span>INTEREST-FREE CURRENT ACCOUNT</span>
+              <span>HIDAR 28 – TIR 30, 2019 E.C.</span>
+              <span>SHARIA-COMPLIANT INCENTIVE</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- IFB Placeholder Section (No Prize Section for IFB) -->
+      <!-- IFB Eligibility & Qualifying Activities Section -->
       <section class="sec-i" id="prizes-i">
         <div class="pt"></div>
         <div class="wrap">
           <div class="sec-h">
-            <div class="kick">AbyssiniAmeen · IFB</div>
-            <h2>Sharia-Compliant Banking Solutions</h2>
-            <p>Dedicated Interest-Free Banking services designed around ethical finance, transparency, and seamless
-              digital access.</p>
+            <div class="kick">AbyssiniAmeen · Eligibility</div>
+            <h2>How to qualify for the special incentive</h2>
+            <p>Open a new Interest-Free account or use any of these Sharia-compliant AbyssiniAmeen services during the
+              campaign period.</p>
           </div>
+
+          <div class="ifb-banner-strip">
+            <div class="am" lang="am">«ወርቅ ለሆኑ ደንበኞቻችን... ዕሴታቸውን ያከበረ የወርቅ ስጦታ ከአቢሲንያ አሚን!»</div>
+            <div class="meta">
+              <span class="ifb-pill">Hidar 28 – Tir 30, 2019 E.C.</span>
+              <span class="ifb-pill">Sharia-Compliant</span>
+            </div>
+          </div>
+
           <div class="fc">
+            <div>
+              <span class="sq">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <line x1="20" y1="8" x2="20" y2="14" />
+                  <line x1="23" y1="11" x2="17" y2="11" />
+                </svg>
+              </span>
+              <h3>Open a New IFB Account</h3>
+              <p>Open a new Interest-Free Saving or Current account with AbyssiniAmeen and start your journey.</p>
+            </div>
             <div>
               <span class="sq">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -4107,21 +4302,46 @@
                   <path d="M2 12l10 5 10-5" />
                 </svg>
               </span>
-              <h3>Interest-Free Saving Account</h3>
-              <p>Safe custody (Wadiah) and profit-sharing saving solutions managed in full compliance with Sharia
-                principles.</p>
+              <h3>Move Money Through Your Account</h3>
+              <p>Keep your AbyssiniAmeen account active by depositing and moving funds regularly.</p>
             </div>
             <div>
               <span class="sq">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="5" width="20" height="14" rx="2" />
-                  <line x1="2" y1="10" x2="22" y2="10" />
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
                 </svg>
               </span>
-              <h3>Interest-Free Current Account</h3>
-              <p>Flexible checking and business transaction accounts tailored for everyday personal and commercial
-                needs.</p>
+              <h3>Pay Bills &amp; Stay Close</h3>
+              <p>Work closely with us and settle utility, merchant, and everyday bill payments effortlessly.</p>
+            </div>
+            <div>
+              <span class="sq">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+              </span>
+              <h3>Transact by POS or QR</h3>
+              <p>Pay conveniently using AbyssiniAmeen POS terminals or Merchant QR codes.</p>
+            </div>
+            <div>
+              <span class="sq">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8" />
+                  <path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18" />
+                </svg>
+              </span>
+              <h3>Receive Foreign Currency</h3>
+              <p>Receive international remittances and foreign currency transfers directly into your account.</p>
             </div>
             <div>
               <span class="sq">
@@ -4131,10 +4351,17 @@
                   <line x1="12" y1="18" x2="12.01" y2="18" />
                 </svg>
               </span>
-              <h3>Digital &amp; Global Access</h3>
-              <p>Manage your AbyssiniAmeen accounts effortlessly with Mobile Banking, ATM cards, Merchant QR, and
-                Foreign Currency services.</p>
+              <h3>Use Mobile Banking or ATM</h3>
+              <p>Access your funds anytime with AbyssiniAmeen Mobile Banking and ATM card services.</p>
             </div>
+          </div>
+
+          <div class="ifb-signoff">
+            <div>
+              <strong>AbyssiniAmeen — Honoring your value!</strong>
+              <span>Start today, renew your closeness, grow with us!</span>
+            </div>
+            <a class="btn gold" href="#join">Open an account</a>
           </div>
         </div>
       </section>
@@ -4411,8 +4638,13 @@
                   <div class="products-grid" id="productsGrid"></div>
 
                   <div class="sme-callout" id="smePromoCallout" style="display:none;">
-                    <strong>Value Proposition:</strong> Digital SME Loan eligibility is included for qualified merchants
-                    registering for Merchant QR.
+                    <svg class="sme-info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="11" />
+                      <circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Digital SME Loan eligibility is included for qualified merchants registering for Merchant QR.</span>
                   </div>
 
                   <span class="error-msg" id="productSelectionError">Please select at least one product to
@@ -4487,7 +4719,7 @@
       <span>
         <span class="tag">
           <span class="v-conv inl">The Choice for All!</span>
-          <span class="v-ifb inl">AbyssiniAmeen</span>
+          <span class="v-ifb inl">Honoring your value!</span>
         </span>
         <span class="soc">
           <a href="#" aria-label="X">X</a>
@@ -4499,7 +4731,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
   <script>
     document.querySelectorAll('.gold-wave').forEach(el => {
       const text = el.dataset.text || el.textContent;

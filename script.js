@@ -938,7 +938,7 @@
       smePromoCallout.style.display = 'none';
     } else {
       list.push(...PRODUCT_CATALOG.businessMerchant);
-      smePromoCallout.style.display = 'block';
+      smePromoCallout.style.display = 'flex';
     }
 
     list.forEach((prod) => {
